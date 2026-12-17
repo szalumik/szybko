@@ -1,0 +1,976 @@
+<!doctype html>
+<html lang="pl">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<style>
+  body {
+    margin: 0
+  }
+
+  [hidden] {
+    display: none !important
+  }
+
+  html,
+  body {
+    min-height: 100%
+  }
+</style>
+<title>Pierwsza gwiazdka</title>
+<meta name="claude:search"
+  content="Interaktywna kartka świąteczna po polsku. Przewijając zapada wigilijny wieczór, można ubrać choinkę, przełamać opłatek, otworzyć prezenty i podpisać życzenia. Styl wycinanki, śnieg i muzyka.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet"
+  href="https://fonts.googleapis.com/css2?family=Gloock&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<script>
+  /* ===== TU ZMIENIASZ KARTKĘ =====
+     Zmieniaj tylko tekst między cudzysłowami "". Nie usuwaj przecinków ani nawiasów.
+     W środku tekstu nie wpisuj znaku ". Zapisz plik i odśwież stronę. */
+  const KARTKA = {
+    // góra strony i koniec
+    powitanie: "Wesołych Świąt",
+    imie: "Krzyzan",          // puste "" = osoba sama wpisuje imię
+    zyczenia: "zyczenia od ukochanego pejsa",
+    podpis: "~michu_pejs",               // np. "Całuję, Kuba"
+
+    choinkaTytul: "poklikaj cos nwm robilem to 5 minut z chatem",
+    choinkaOpis: "chuj wie jak to dziala",
+
+    oplatekTytul: "jebnij w ten oplatek",
+    oplatekOpis: "zyczenia sa losowe i jest ich kilka",
+    oplatek: [   // życzenia po kliknięciu, możesz dodawać i usuwać linie
+      "nie do rymu nie do taktu wsadz se chuja do kontaktu",
+      "zdrowia szczescia pomaranczy niech ci miki nago tanczy",
+      "samych sukcesow w nauce i dupeczek dookoła",
+      "zycze ci wiecej hajsu niz elon musk",
+    ],
+
+    potrawyTytul: "co wpierdolisz",
+    potrawyOpis: "nwm co to chat wygenerowal",
+    potrawy: [   // ["nazwa", "opis"]
+      ["Barszcz z uszkami", "Czerwony, gorący i zawsze za krótko."],
+      ["Zupa grzybowa", "Pachnie lasem i domem."],
+      ["Karp", "Łuska w portfelu przyciąga pieniądze."],
+      ["Śledź", "W oleju, w śmietanie albo pod pierzynką."],
+      ["Pierogi z kapustą i grzybami", "Kto liczy zjedzone, ten przegrywa."],
+      ["Kapusta z grochem", "Na dostatek w spiżarni."],
+      ["Kluski z makiem", "Mak wróży obfitość."],
+      ["Kutia", "Pszenica, miód i bakalie."],
+      ["Ryba po grecku", "Grecy jeszcze o niej nie słyszeli."],
+      ["Kompot z suszu", "Dzbanek, który znika ostatni."],
+      ["Makowiec", "Jeden kawałek to dopiero początek."],
+      ["Piernik", "Upieczony wcześniej, żeby zmiękł."],
+    ],
+    wolneMiejsce: ["Wolne miejsce", "Dla pana Michała."],
+
+    prezentyTytul: "okurwa prezenty",
+    prezentyOpis: "Trzy paczki dla Ciebie. Otwórz wszystkie.",
+    prezenty: [  // ["tytuł", "tekst w środku paczki"]
+      ["hajs", "Na cały rok, bez limitu."],
+      ["wóda", "Na melanże i aftery."],
+      ["suki", "Aby nigdy się nie konczyły."],
+    ],
+  };
+  /* ===== niżej nic nie trzeba ruszać ===== */
+</script>
+<style>
+  /* Układ: jeden wigilijny wieczór od zmierzchu do życzeń; warstwy jak wycinanka; jeden świadomie ciemny motyw */
+  :root {
+    color-scheme: dark;
+    --noc: #0f2257;
+    --kobalt: #1f3f94;
+    --snieg: #f6f8ff;
+    --mak: #d62f3f;
+    --swierk: #14705a;
+    --sloma: #f2bd4a;
+    --disp: "Gloock", Georgia, serif;
+    --body: "Alegreya Sans", "Trebuchet MS", sans-serif
+  }
+
+  * {
+    box-sizing: border-box
+  }
+
+  html {
+    scroll-behavior: smooth
+  }
+
+  body {
+    margin: 0;
+    background: var(--noc);
+    color: var(--snieg);
+    font: 19px/1.6 var(--body);
+    overflow-x: clip
+  }
+
+  h1,
+  h2,
+  h3 {
+    font-family: var(--disp);
+    font-weight: 400;
+    line-height: 1.05;
+    margin: 0;
+    text-wrap: balance
+  }
+
+  h1 {
+    font-size: clamp(3rem, 11vw, 8rem)
+  }
+
+  h2 {
+    font-size: clamp(2.1rem, 6vw, 4.2rem)
+  }
+
+  h3 {
+    font-size: 1.4rem
+  }
+
+  p {
+    margin: .6em 0;
+    max-width: 34em
+  }
+
+  .wrap {
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    max-width: 1100px;
+    margin: 0 auto;
+    width: 100%
+  }
+
+  button {
+    font: 700 1rem var(--body);
+    border: 0;
+    border-radius: 40px;
+    padding: .75em 1.5em;
+    background: var(--sloma);
+    color: var(--noc);
+    cursor: pointer;
+    box-shadow: 0 4px 0 #a9761b
+  }
+
+  button:active {
+    transform: translateY(3px);
+    box-shadow: 0 1px 0 #a9761b
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--snieg);
+    outline-offset: 4px
+  }
+
+  #sky,
+  #snow {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%
+  }
+
+  #sky {
+    z-index: -2;
+    background: linear-gradient(#35509f, #c96a84 70%, #f2a25c)
+  }
+
+  #night {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(#050c28, #0f2257 60%, #1f3f94);
+    opacity: 0
+  }
+
+  #snow {
+    z-index: 20;
+    pointer-events: none
+  }
+
+  #music {
+    position: fixed;
+    right: calc(14px + env(safe-area-inset-right, 0px));
+    top: calc(14px + env(safe-area-inset-top, 0px));
+    z-index: 30
+  }
+
+  .hero {
+    height: 100vh;
+    height: 100svh;
+    min-height: 600px;
+    position: relative;
+    display: flex;
+    align-items: flex-start;
+    text-align: center;
+    overflow: hidden
+  }
+
+  .hero .wrap {
+    padding-top: 13vh;
+    position: relative;
+    z-index: 2
+  }
+
+  .hero p {
+    margin-inline: auto;
+    font-size: 1.3rem;
+    text-shadow: 0 1px 8px #0f2257
+  }
+
+  .hero h1 {
+    text-shadow: 0 6px 0 #0f225766
+  }
+
+  #star {
+    position: absolute;
+    top: 6%;
+    left: 76%;
+    width: 70px;
+    fill: var(--sloma);
+    opacity: .15;
+    filter: drop-shadow(0 0 18px var(--sloma));
+    z-index: 1
+  }
+
+  .hill {
+    position: absolute;
+    left: -5%;
+    width: 110%;
+    bottom: -2px;
+    will-change: transform
+  }
+
+  .hill svg {
+    display: block;
+    width: 100%;
+    height: 100%
+  }
+
+  #h1 {
+    height: 40%;
+    color: #8ea2dc
+  }
+
+  #h2 {
+    height: 30%;
+    color: #c4d0f2
+  }
+
+  #h3 {
+    height: 20%;
+    color: var(--snieg)
+  }
+
+  .win {
+    fill: #31447f;
+    transition: fill .4s
+  }
+
+  .win.on {
+    fill: var(--sloma)
+  }
+
+  section.part {
+    padding-block: 5rem;
+    position: relative
+  }
+
+  /* choinka */
+  .tree-track {
+    height: 300vh
+  }
+
+  .pin {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100svh;
+    display: flex;
+    align-items: center;
+    overflow: hidden
+  }
+
+  .tree-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    align-items: center
+  }
+
+  #tree {
+    width: 100%;
+    max-height: 74svh;
+    touch-action: manipulation;
+    cursor: crosshair
+  }
+
+  .layer {
+    transition: none
+  }
+
+  .bauble {
+    animation: pop .45s cubic-bezier(.3, 2, .5, 1);
+    transform-box: fill-box;
+    transform-origin: center
+  }
+
+  .lights circle {
+    fill: #7b8ac0
+  }
+
+  .lit .lights circle {
+    fill: var(--sloma);
+    animation: blink 1.4s infinite alternate
+  }
+
+  .lit .lights circle:nth-child(3n) {
+    fill: var(--mak);
+    animation-delay: .5s
+  }
+
+  .lit .lights circle:nth-child(3n+1) {
+    fill: #8fd3ff;
+    animation-delay: .9s
+  }
+
+  @keyframes blink {
+    to {
+      opacity: .35
+    }
+  }
+
+  @keyframes pop {
+    from {
+      transform: scale(0)
+    }
+  }
+
+  .row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .8rem;
+    margin-top: 1.2rem
+  }
+
+  /* opłatek */
+  .paper {
+    overflow-x: clip;
+    background: var(--snieg);
+    color: var(--noc);
+    position: relative
+  }
+
+  .edge {
+    display: block;
+    width: 100%;
+    height: 34px;
+    background: var(--snieg);
+    -webkit-mask: radial-gradient(17px at 50% 100%, #000 98%, #0000) 0 0/34px 100%;
+    mask: radial-gradient(17px at 50% 100%, #000 98%, #0000) 0 0/34px 100%
+  }
+
+  .edge.dn {
+    transform: scaleY(-1)
+  }
+
+  .center {
+    text-align: center
+  }
+
+  .center p {
+    margin-inline: auto
+  }
+
+  #wafer {
+    position: relative;
+    width: min(340px, 76%);
+    aspect-ratio: 1.45;
+    margin: 2rem auto 1rem;
+    background: none;
+    box-shadow: none;
+    padding: 0;
+    border-radius: 0;
+    display: block
+  }
+
+  #wafer:active {
+    transform: none;
+    box-shadow: none
+  }
+
+  .half {
+    position: absolute;
+    inset: 0;
+    background: #fffaf0;
+    border: 2px solid #d9cba8;
+    border-radius: 10px;
+    filter: drop-shadow(0 10px 14px #0f225744);
+    background-image: repeating-linear-gradient(45deg, #0000 0 14px, #d9cba855 14px 16px), repeating-linear-gradient(-45deg, #0000 0 14px, #d9cba855 14px 16px);
+    transition: transform .7s cubic-bezier(.3, 1.4, .5, 1)
+  }
+
+  .half.l {
+    clip-path: polygon(0 0, 54% 0, 46% 22%, 56% 41%, 44% 60%, 53% 79%, 47% 100%, 0 100%)
+  }
+
+  .half.r {
+    clip-path: polygon(54% 0, 100% 0, 100% 100%, 47% 100%, 53% 79%, 44% 60%, 56% 41%, 46% 22%)
+  }
+
+  .broken .l {
+    transform: translateX(-12%) rotate(-7deg)
+  }
+
+  .broken .r {
+    transform: translateX(12%) rotate(7deg)
+  }
+
+  #wish {
+    font: 400 clamp(1.4rem, 3.5vw, 2rem)/1.3 var(--disp);
+    color: var(--mak);
+    min-height: 4em;
+    max-width: 22em;
+    margin-inline: auto
+  }
+
+  /* stół: przewijanie w bok */
+  .table-track {
+    height: 340vh;
+    background: #8d1f31
+  }
+
+  .table-track .pin {
+    flex-direction: column;
+    justify-content: center;
+    gap: 2.5rem
+  }
+
+  #plates {
+    display: flex;
+    gap: 2rem;
+    align-self: flex-start;
+    padding-inline: max(16px, calc((100vw - 1068px)/2));
+    will-change: transform
+  }
+
+  .plate {
+    flex: none;
+    width: min(270px, 70vw);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: var(--snieg);
+    color: var(--noc);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 1.8rem;
+    box-shadow: inset 0 0 0 10px var(--snieg), inset 0 0 0 14px var(--kobalt), inset 0 0 0 24px var(--snieg), inset 0 0 0 26px var(--kobalt), 0 18px 24px #0004
+  }
+
+  .plate span {
+    font-size: 1rem;
+    line-height: 1.35;
+    margin-top: .4rem
+  }
+
+  .plate.empty {
+    background: none;
+    color: var(--snieg);
+    box-shadow: none;
+    border: 3px dashed var(--sloma)
+  }
+
+  /* prezenty */
+  .gifts {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 3rem
+  }
+
+  .gift {
+    background: none;
+    box-shadow: none;
+    border-radius: 0;
+    padding: 0;
+    color: var(--snieg);
+    font-weight: 500
+  }
+
+  .gift:active {
+    box-shadow: none
+  }
+
+  .gift svg {
+    width: 100%;
+    max-width: 210px;
+    overflow: visible;
+    display: block;
+    margin: 0 auto
+  }
+
+  .lid {
+    transition: transform .6s cubic-bezier(.3, 1.6, .5, 1);
+    transform-box: fill-box;
+    transform-origin: left bottom
+  }
+
+  .open .lid {
+    transform: translate(-8px, -44px) rotate(-18deg)
+  }
+
+  .gift p {
+    margin: 1rem auto;
+    min-height: 5em
+  }
+
+  /* finał */
+  .finale {
+    text-align: center;
+    padding-block: 7rem 9rem;
+    min-height: 80vh
+  }
+
+  .finale h2 {
+    font-size: clamp(2.6rem, 9vw, 6.5rem);
+    overflow-wrap: anywhere
+  }
+
+  .finale p {
+    margin: 1.4rem auto;
+    font-size: 1.35rem
+  }
+
+  label {
+    display: block;
+    margin: 2.5rem 0 .5rem
+  }
+
+  input {
+    font: 500 1.15rem var(--body);
+    width: min(320px, 100%);
+    padding: .7em 1.2em;
+    border-radius: 40px;
+    border: 2px solid var(--sloma);
+    background: #0006;
+    color: var(--snieg);
+    text-align: center
+  }
+
+  .finale .row {
+    justify-content: center
+  }
+
+  @media(max-width:720px) {
+    .tree-grid {
+      grid-template-columns: 1fr;
+      gap: .5rem;
+      text-align: center
+    }
+
+    #tree {
+      max-height: 50svh
+    }
+
+    .tree-grid .row {
+      justify-content: center
+    }
+
+    .tree-grid p {
+      margin-inline: auto;
+      font-size: 1rem
+    }
+
+    .gifts {
+      grid-template-columns: 1fr
+    }
+
+    #star {
+      left: 70%;
+      top: 11%;
+      width: 50px
+    }
+  }
+
+  /* telefon, pod iPhone 17 (402x874) */
+  @media(max-width:500px) {
+    body {
+      font-size: 18px;
+      -webkit-text-size-adjust: 100%
+    }
+
+    button {
+      min-height: 48px;
+      touch-action: manipulation;
+      -webkit-tap-highlight-color: transparent;
+      -webkit-user-select: none;
+      user-select: none
+    }
+
+    #music {
+      top: auto;
+      bottom: calc(12px + env(safe-area-inset-bottom, 0px));
+      right: 12px;
+      font-size: .95rem
+    }
+
+    h1 {
+      font-size: 4.6rem
+    }
+
+    h1 span {
+      display: block
+    }
+
+    .hero .wrap {
+      padding-top: 15svh
+    }
+
+    #star {
+      top: 5%;
+      left: 12%;
+      width: 46px
+    }
+
+    #h3 {
+      height: 22%
+    }
+
+    .tree-grid h2 {
+      font-size: 2.2rem
+    }
+
+    #tree {
+      max-height: 52svh
+    }
+
+    .tree-grid .row {
+      flex-wrap: nowrap;
+      gap: .6rem
+    }
+
+    .tree-grid .row button {
+      padding-inline: 1.1em
+    }
+
+    .plate {
+      width: 290px
+    }
+
+    .gifts {
+      gap: 1.5rem;
+      margin-top: 2rem
+    }
+
+    .open .lid {
+      transform: translate(-4px, -20px) rotate(-12deg)
+    }
+
+    .gift {
+      display: grid;
+      grid-template-columns: 120px 1fr;
+      align-items: center;
+      gap: 1rem;
+      text-align: left
+    }
+
+    .gift p {
+      margin: 0;
+      min-height: 0
+    }
+
+    .finale {
+      padding-block: 5rem 8rem
+    }
+  }
+
+  /* imię i życzenia */
+  .hero {
+    height: auto;
+    min-height: 100vh;
+    min-height: 100svh;
+    padding-bottom: 30svh
+  }
+
+  .hero .wrap {
+    padding-top: 11svh
+  }
+
+  .hero h1 {
+    font-size: clamp(3.6rem, 11vw, 8rem);
+    overflow-wrap: anywhere
+  }
+
+  .hero p,
+  .finale #text {
+    font-family: var(--disp);
+    font-size: clamp(1.75rem, 3.6vw, 2.6rem);
+    line-height: 1.35;
+    max-width: 24em;
+    margin-inline: auto
+  }
+
+  #sign {
+    font-family: var(--disp);
+    font-size: 1.8rem
+  }
+
+  @media(max-width:500px) {
+    .hero h1 {
+      font-size: 3.7rem
+    }
+
+    .hero .wrap {
+      padding-top: 9svh
+    }
+
+    .hero {
+      padding-bottom: 24svh
+    }
+  }
+
+  @media(prefers-reduced-motion:reduce) {
+    html {
+      scroll-behavior: auto
+    }
+
+    * {
+      animation: none !important;
+      transition: none !important
+    }
+
+    .tree-track,
+    .table-track {
+      height: auto
+    }
+
+    .pin {
+      position: static;
+      height: auto;
+      padding-block: 4rem
+    }
+
+    #plates {
+      flex-wrap: wrap;
+      justify-content: center;
+      align-self: stretch
+    }
+  }
+</style>
+
+<div id="sky">
+  <div id="night"></div>
+</div>
+<canvas id="snow" aria-hidden="true"></canvas>
+<button id="music" aria-pressed="false">Włącz muzykę</button>
+
+<header class="hero">
+  <svg id="star" viewBox="-50 -50 100 100" aria-hidden="true">
+    <path d="M0-50 7-12 35-35 12-7 50 0 12 7 35 35 7 12 0 50-7 12-35 35-12 7-50 0-12-7-35-35-7-12Z" />
+  </svg>
+  <div class="wrap">
+    <h1><span>Wesołych</span> <span>Świąt</span></h1>
+    <p>Przewiń powoli. Zapada wigilijny wieczór i zaraz wzejdzie pierwsza gwiazdka.</p>
+  </div>
+  <div class="hill" id="h1"><svg viewBox="0 0 1200 300" preserveAspectRatio="none" fill="currentColor">
+      <path d="M0 150Q200 40 420 130T820 100T1200 90V300H0Z" />
+    </svg></div>
+  <div class="hill" id="h2"><svg viewBox="0 0 1200 240" preserveAspectRatio="none" fill="currentColor">
+      <path d="M0 90Q260 170 520 80T1000 110T1200 60V240H0Z" />
+    </svg></div>
+  <div class="hill" id="h3"><svg id="village" viewBox="0 0 600 160" preserveAspectRatio="xMidYMax meet"
+      overflow="visible">
+      <path fill="#f6f8ff" d="M-2000 90H-100Q150 40 300 80T700 75H2600V400H-2000Z" />
+    </svg></div>
+</header>
+
+<main>
+  <div class="tree-track" id="treeTrack">
+    <div class="pin">
+      <div class="wrap tree-grid">
+        <div>
+          <h2>Ubierz z nami choinkę</h2>
+          <p>Rośnie, gdy przewijasz. Dotknij gałęzi, żeby powiesić bombkę.</p>
+          <div class="row"><button id="lights" aria-pressed="false">Zapal lampki</button><button id="deco">Powieś
+              bombkę</button></div>
+        </div>
+        <svg id="tree" viewBox="0 0 400 480" role="img" aria-label="Choinka">
+          <rect x="180" y="405" width="40" height="55" fill="#7a4a2a" />
+          <ellipse cx="200" cy="462" rx="150" ry="14" fill="#f6f8ff" />
+          <g class="layer">
+            <path d="M200 230 370 415Q330 400 305 422Q270 398 240 424Q200 400 160 424Q130 398 95 422Q70 400 30 415Z"
+              fill="#0f5a48" />
+          </g>
+          <g class="layer">
+            <path d="M200 150 335 320Q300 308 275 328Q240 305 200 330Q160 305 125 328Q100 308 65 320Z" fill="#14705a" />
+          </g>
+          <g class="layer">
+            <path d="M200 75 300 225Q270 215 245 235Q200 210 155 235Q130 215 100 225Z" fill="#1d8a6e" />
+          </g>
+          <g class="layer">
+            <path d="M200 28 262 135Q235 128 200 145Q165 128 138 135Z" fill="#27a282" />
+          </g>
+          <g class="layer">
+            <path fill="#f2bd4a" d="M200 2 208 24 232 25 213 40 220 63 200 49 180 63 187 40 168 25 192 24Z" />
+          </g>
+          <g id="balls"></g>
+          <g class="lights" id="bulbs"></g>
+        </svg>
+      </div>
+    </div>
+  </div>
+
+  <div class="edge"></div>
+  <section class="part paper center" style="padding-block:3rem">
+    <div class="wrap">
+      <h2>Przełam się opłatkiem</h2>
+      <p>Kliknij opłatek i weź sobie życzenie. Możesz brać, ile chcesz.</p>
+      <button id="wafer" aria-label="Przełam opłatek"><span class="half l"></span><span class="half r"></span></button>
+      <p id="wish" aria-live="polite"></p>
+    </div>
+  </section>
+  <div class="edge dn"></div>
+
+  <div class="table-track" id="tableTrack">
+    <div class="pin">
+      <div class="wrap">
+        <h2>Dwanaście potraw</h2>
+        <p>Każdej trzeba spróbować, żeby nie zabrakło szczęścia w nowym roku.</p>
+      </div>
+      <div id="plates"></div>
+    </div>
+  </div>
+
+  <section class="part center" id="giftsPart">
+    <div class="wrap">
+      <h2>Pod choinką coś czeka</h2>
+      <p>Trzy paczki dla Ciebie. Otwórz wszystkie.</p>
+      <div class="gifts" id="gifts"></div>
+    </div>
+  </section>
+
+  <section class="finale">
+    <div class="wrap">
+      <h2 id="greet" aria-live="polite">Dla Ciebie i Twoich bliskich</h2>
+      <p id="text">Zdrowia, które nie zawodzi, spokoju przy stole i ludzi, przy których dobrze się milczy. A w Nowym
+        Roku odwagi na to, co odkładasz, i mnóstwo zwyczajnych, dobrych dni.</p>
+      <p id="sign" hidden></p>
+      <div id="ask"><label for="name">Wpisz imię, a życzenia będą osobiste (w wołaczu, np. Aniu)</label>
+        <input id="name" maxlength="30" autocomplete="off">
+      </div>
+      <div class="row"><button id="boom">Rozświetl niebo</button></div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const $ = s => document.querySelector(s), NS = 'http://www.w3.org/2000/svg';
+  const calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function el(tag, attrs, parent) {const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); parent.appendChild(e); return e}
+
+  // wioska
+  const v = $('#village'), wins = [];
+  [[70, 62, '#d62f3f'], [165, 48, '#1f3f94'], [385, 58, '#14705a'], [480, 66, '#d62f3f']].forEach(([x, y, c]) => {
+    el('rect', {x, y, width: 54, height: 42, fill: c}, v);
+    el('path', {d: `M${x - 9} ${y + 2}L${x + 27} ${y - 28}L${x + 63} ${y + 2}Z`, fill: '#0f2257'}, v);
+    el('path', {d: `M${x + 4} ${y - 9}L${x + 27} ${y - 28}L${x + 50} ${y - 9}Q${x + 27} ${y - 15} ${x + 4} ${y - 9}Z`, fill: '#fff'}, v);
+    for (const dx of [8, 32]) wins.push(el('rect', {x: x + dx, y: y + 10, width: 14, height: 14, class: 'win'}, v));
+  });
+
+  // lampki
+  for (const [y, a, b] of [[140, 165, 235], [222, 128, 272], [315, 92, 308], [405, 58, 342]])
+    for (let i = 0; i <= 7; i++) {const t = i / 7; el('circle', {cx: a + (b - a) * t, cy: y - 22 * Math.sin(t * Math.PI) * -1 - 18, r: 4.5}, $('#bulbs'))}
+  const tree = $('#tree');
+  $('#lights').onclick = e => {const on = tree.classList.toggle('lit'); e.target.textContent = on ? 'Zgaś lampki' : 'Zapal lampki'; e.target.setAttribute('aria-pressed', on)};
+
+  // bombki
+  const colors = ['#d62f3f', '#f2bd4a', '#4f7bea', '#f6f8ff', '#c65bd0']; let n = 0;
+  function hang(x, y) {
+    const g = el('g', {}, $('#balls')), b = el('g', {class: 'bauble'}, g), c = colors[n++ % colors.length];
+    el('rect', {x: x - 3, y: y - 15, width: 6, height: 6, fill: '#f2bd4a'}, b); el('circle', {cx: x, cy: y, r: 11, fill: c}, b); el('circle', {cx: x - 4, cy: y - 4, r: 3, fill: '#fff', opacity: .7}, b);
+    if ($('#balls').children.length > 40) $('#balls').firstChild.remove()
+  }
+  tree.addEventListener('click', e => {
+    const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(tree.getScreenCTM().inverse());
+    if (p.y > 40 && p.y < 420 && Math.abs(p.x - 200) < (p.y - 20) * .43) hang(p.x, p.y)
+  });
+  $('#deco').onclick = () => {const y = 90 + Math.random() * 310; hang(200 + (Math.random() - .5) * (y - 40) * .7, y)};
+
+  // opłatek
+  const wishes = KARTKA.oplatek;
+  let w = 0;
+  $('#wafer').onclick = () => {
+    const f = $('#wafer'); f.classList.remove('broken'); $('#wish').textContent = '';
+    setTimeout(() => {f.classList.add('broken'); $('#wish').textContent = wishes[w++ % wishes.length]}, calm ? 0 : w ? 350 : 0)
+  };
+
+  // potrawy
+  const plates = $('#plates');
+  [...KARTKA.potrawy, KARTKA.wolneMiejsce].forEach(([a, b], i) => {const d = document.createElement('div'); d.className = 'plate' + (i == KARTKA.potrawy.length ? ' empty' : ''); d.innerHTML = '<h3></h3><span></span>'; d.firstChild.textContent = a; d.lastChild.textContent = b; plates.appendChild(d)});
+
+  // prezenty
+  const looks = [['#d62f3f', '#f2bd4a'], ['#14705a', '#f6f8ff'], ['#f2bd4a', '#d62f3f']];
+  KARTKA.prezenty.forEach(([title, text], i) => {
+    const [box, rib] = looks[i % 3];
+    const b = document.createElement('button'); b.className = 'gift'; b.setAttribute('aria-expanded', 'false');
+    b.innerHTML = `<svg viewBox="0 0 200 200" aria-hidden="true"><path d="M30 90H170V190H30Z" fill="${box}"/><path d="M88 90H112V190H88Z" fill="${rib}"/><g class="lid"><path d="M20 62H180V92H20Z" fill="${box}" stroke="#0004"/><path d="M88 62H112V92H88Z" fill="${rib}"/><path d="M100 62C40 60 55 10 100 58C145 10 160 60 100 62Z" fill="none" stroke="${rib}" stroke-width="10"/></g></svg><p>Otwórz paczkę ${i + 1}</p>`;
+    b.onclick = () => {const o = b.classList.toggle('open'); b.setAttribute('aria-expanded', o); const q = b.querySelector('p'); q.textContent = o ? ' ' + text : `Otwórz paczkę ${i + 1}`; if (o) {const h = document.createElement('strong'); h.textContent = title + '.'; q.prepend(h)} if (o) {const r = b.getBoundingClientRect(); burst(r.x + r.width / 2, r.y + 60, 40)} };
+    $('#gifts').appendChild(b)
+  });
+
+  // teksty z bloku KARTKA
+  const put = (sel, t) => $(sel).textContent = t;
+  put('#treeTrack h2', KARTKA.choinkaTytul); put('#treeTrack p', KARTKA.choinkaOpis);
+  put('.paper h2', KARTKA.oplatekTytul); put('.paper p:not(#wish)', KARTKA.oplatekOpis);
+  put('#tableTrack h2', KARTKA.potrawyTytul); put('#tableTrack p', KARTKA.potrawyOpis);
+  put('#giftsPart h2', KARTKA.prezentyTytul); put('#giftsPart p', KARTKA.prezentyOpis);
+  const hello = n => n ? `${KARTKA.powitanie}, ${n}!` : KARTKA.powitanie;
+  put('.hero h1', hello(KARTKA.imie)); put('#greet', hello(KARTKA.imie));
+  put('.hero p', KARTKA.zyczenia); put('#text', KARTKA.zyczenia);
+  if (KARTKA.podpis) {put('#sign', KARTKA.podpis); $('#sign').hidden = false}
+  if (KARTKA.imie) $('#ask').hidden = true;
+
+  // imię
+  $('#name').oninput = e => {const s = e.target.value.trim(); $('#greet').textContent = hello(s)};
+
+  // śnieg i iskry
+  const cv = $('#snow'), cx = cv.getContext('2d'); let W, H, sparks = [];
+  function size() {const d = Math.min(devicePixelRatio || 1, 2); W = innerWidth; H = innerHeight; cv.width = W * d; cv.height = H * d; cx.setTransform(d, 0, 0, d, 0, 0)} size(); addEventListener('resize', () => {size(); scroll()});
+  const flakes = Array.from({length: calm ? 0 : 110}, () => ({x: Math.random(), y: Math.random(), r: Math.random() * 2.6 + .7, p: Math.random() * 7}));
+  let mx = 0; addEventListener('pointermove', e => mx = e.clientX / innerWidth - .5);
+  function burst(x, y, k) {if (calm) return; const c = colors[Math.random() * colors.length | 0]; for (let i = 0; i < k; i++) {const a = Math.random() * 6.28, s = Math.random() * 5 + 1; sparks.push({x, y, dx: Math.cos(a) * s, dy: Math.sin(a) * s, l: 1, c})} }
+  $('#boom').onclick = () => {for (let i = 0; i < 7; i++)setTimeout(() => burst(W * (.1 + Math.random() * .8), H * (.1 + Math.random() * .5), 70), i * 260)};
+  (function tick(t) {
+    cx.clearRect(0, 0, W, H); cx.fillStyle = '#fff';
+    for (const f of flakes) {f.y += f.r * .00035; f.x += Math.sin(t / 1200 + f.p) * .0002 + mx * .0006 * f.r; if (f.y > 1.02) {f.y = -.02; f.x = Math.random()} f.x = (f.x + 1) % 1; cx.globalAlpha = .8; cx.beginPath(); cx.arc(f.x * W, f.y * H, f.r, 0, 7); cx.fill()}
+    sparks = sparks.filter(s => s.l > 0); for (const s of sparks) {s.x += s.dx; s.y += s.dy; s.dy += .05; s.dx *= .98; s.l -= .012; cx.globalAlpha = Math.max(s.l, 0); cx.fillStyle = s.c; cx.beginPath(); cx.arc(s.x, s.y, 2.6, 0, 7); cx.fill()}
+    cx.globalAlpha = 1; requestAnimationFrame(tick)
+  })(0);
+
+  // przewijanie
+  const clamp = v => Math.max(0, Math.min(1, v));
+  const progress = e => {const r = e.getBoundingClientRect(); return clamp(-r.top / (r.height - e.firstElementChild.offsetHeight || 1))};
+  const layers = [...document.querySelectorAll('.layer')];
+  function scroll() {
+    const y = scrollY, p = clamp(y / (innerHeight * .8));
+    $('#night').style.opacity = p; $('#star').style.opacity = .15 + p * .85; $('#star').style.transform = `scale(${.4 + p * .8}) rotate(${p * 90}deg)`;
+    wins.forEach((e, i) => e.classList.toggle('on', p > (i + 1) / 10));
+    if (!calm) {
+      $('#h1').style.transform = `translateY(${y * .18}px)`; $('#h2').style.transform = `translateY(${y * .09}px)`;
+      const t = progress($('#treeTrack'));
+      const enter = clamp(1 - $('#treeTrack').getBoundingClientRect().top / innerHeight);
+      layers.forEach((l, i) => {const k = i ? clamp(t * 7 - i + 1) : enter; l.style.opacity = k; l.style.transform = `translateY(${(1 - k) * -60}px)`});
+      const max = Math.max(0, plates.scrollWidth - innerWidth); plates.style.transform = `translateX(${-max * progress($('#tableTrack'))}px)`;
+    }
+  }
+  addEventListener('scroll', scroll, {passive: true}); scroll();
+
+  // muzyka: plik 1.mp3 obok strony
+  const btn = $('#music'), song = new Audio('1.mp3'); song.loop = true; song.preload = 'none';
+  const label = (t, on) => {btn.textContent = t; btn.setAttribute('aria-pressed', on)};
+  song.onplay = () => label('Zatrzymaj muzykę', true);
+  song.onpause = () => label('Włącz muzykę', false);
+  btn.onclick = () => {
+    if (!song.paused) return song.pause();
+    song.play().catch(() => label('Brak pliku 1.mp3', false))
+  };
+</script>
